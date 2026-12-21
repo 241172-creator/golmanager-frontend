@@ -1,1 +1,27 @@
-<p>jugadores works!</p>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3 shadow-sm">
+      <h5>Nuevo Jugador</h5>
+      <input type="text" [(ngModel)]="nuevo.nombre" class="form-control mb-2" placeholder="Nombre del jugador">
+      <input type="number" [(ngModel)]="nuevo.edad" class="form-control mb-2" placeholder="Edad">
+      <input type="number" [(ngModel)]="nuevo.equipoId" class="form-control mb-2" placeholder="ID del Equipo">
+      <button (click)="registrar()" class="btn btn-success w-100">Guardar</button>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <h3>Lista de Jugadores</h3>
+    <table class="table table-hover mt-3">
+      <thead class="table-dark">
+        <tr><th>ID</th><th>Nombre</th><th>Edad</th><th>ID Equipo</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let j of lista">
+          <td>{{ j.id }}</td>
+          <td>{{ j.nombre }}</td>
+          <td>{{ j.edad }}</td>
+          <td>{{ j.equipoId }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
