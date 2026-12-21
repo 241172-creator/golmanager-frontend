@@ -1,1 +1,26 @@
-<p>equipos works!</p>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3 shadow-sm">
+      <h5>Nuevo Equipo</h5>
+      <input type="text" [(ngModel)]="nuevo.nombre" class="form-control mb-2" placeholder="Nombre del equipo">
+      <input type="text" [(ngModel)]="nuevo.ciudad" class="form-control mb-2" placeholder="Ciudad">
+      <button (click)="registrar()" class="btn btn-primary w-100">Guardar</button>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <h3>Lista de Equipos</h3>
+    <table class="table table-hover mt-3">
+      <thead class="table-dark">
+        <tr><th>ID</th><th>Nombre</th><th>Ciudad</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of lista">
+          <td>{{ e.id }}</td>
+          <td>{{ e.nombre }}</td>
+          <td>{{ e.ciudad }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+```[cite: 4, 5]

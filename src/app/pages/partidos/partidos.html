@@ -1,1 +1,30 @@
-<p>partidos works!</p>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3 shadow-sm">
+      <h5>Nuevo Partido</h5>
+      <input type="number" [(ngModel)]="nuevo.equipoLocalId" class="form-control mb-2" placeholder="ID Equipo Local">
+      <input type="number" [(ngModel)]="nuevo.equipoVisitanteId" class="form-control mb-2" placeholder="ID Equipo Visitante">
+      <input type="date" [(ngModel)]="nuevo.fecha" class="form-control mb-2">
+      <input type="number" [(ngModel)]="nuevo.golesLocal" class="form-control mb-2" placeholder="Goles Local">
+      <input type="number" [(ngModel)]="nuevo.golesVisitante" class="form-control mb-2" placeholder="Goles Visitante">
+      <button (click)="registrar()" class="btn btn-warning w-100">Guardar</button>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <h3>Lista de Partidos</h3>
+    <table class="table table-hover mt-3">
+      <thead class="table-dark">
+        <tr><th>ID</th><th>Local</th><th>Visitante</th><th>Fecha</th><th>Marcador</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of lista">
+          <td>{{ p.id }}</td>
+          <td>Equipo {{ p.equipoLocalId }}</td>
+          <td>Equipo {{ p.equipoVisitanteId }}</td>
+          <td>{{ p.fecha }}</td>
+          <td><span class="badge bg-primary">{{ p.golesLocal }} - {{ p.golesVisitante }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,1 +1,13 @@
-<p>goleadores works!</p>
+<h3>Tabla de Goleadores</h3>
+<table class="table table-hover mt-3">
+  <thead class="table-dark">
+    <tr><th>Jugador</th><th>Equipo</th><th>Goles</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let g of lista">
+      <td>{{ g.jugador }}</td>
+      <td>{{ g.equipo }}</td>
+      <td><span class="badge bg-success">{{ g.goles }}</span></td>
+    </tr>
+  </tbody>
+</table>
