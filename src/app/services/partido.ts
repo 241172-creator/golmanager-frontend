@@ -16,4 +16,7 @@ export class PartidoService {
   guardar(partido: Partido): Observable<ApiResponse<Partido>> {
     return this.http.post<ApiResponse<Partido>>(this.apiUrl, partido);
   }
+  eliminar(id: number): Observable<any> {
+  return this.http.delete(`${this.apiUrl}/${id}`);
+}
 }

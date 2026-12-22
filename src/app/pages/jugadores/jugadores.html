@@ -12,7 +12,7 @@
     <h3>Lista de Jugadores</h3>
     <table class="table table-hover mt-3">
       <thead class="table-dark">
-        <tr><th>ID</th><th>Nombre</th><th>Edad</th><th>ID Equipo</th></tr>
+        <tr><th>ID</th><th>Nombre</th><th>Edad</th><th>ID Equipo</th><th>Estado</th><th>Acciones</th></tr>
       </thead>
       <tbody>
         <tr *ngFor="let j of lista">
@@ -20,6 +20,17 @@
           <td>{{ j.nombre }}</td>
           <td>{{ j.edad }}</td>
           <td>{{ j.equipoId }}</td>
+          <td>
+            <span class="badge" [ngClass]="estaSuspendido(j.id) ? 'bg-warning text-dark' : 'bg-success'">
+              {{ estaSuspendido(j.id) ? 'Suspendido' : 'Activo' }}
+            </span>
+          </td>
+          <td class="d-flex gap-1">
+            <button (click)="suspender(j)" class="btn btn-warning btn-sm">
+              {{ estaSuspendido(j.id) ? 'Habilitar' : 'Suspender' }}
+            </button>
+            <button (click)="borrar(j.id)" class="btn btn-danger btn-sm">Eliminar</button>
+          </td>
         </tr>
       </tbody>
     </table>

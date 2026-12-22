@@ -26,9 +26,25 @@ export class Equipos implements OnInit {
   }
 
   registrar() {
-    this.service.guardar(this.nuevo).subscribe(() => {
-      this.cargar();
-      this.nuevo = { nombre: '', ciudad: '' };
-    });
+    if (!this.nuevo.nombre.trim()) {
+      alert('Por favor, ingrese el nombre del equipo.');
+      return;
+    }
+    if (confirm(`¿Desea guardar el equipo "${this.nuevo.nombre}"?`)) {
+      this.service.guardar(this.nuevo).subscribe(() => {
+        alert('Equipo guardado correctamente.');
+        this.cargar();
+        this.nuevo = { nombre: '', ciudad: '' };
+      });
+    }
+  }
+
+  borrar(id?: number) {
+    if (id && confirm('¿Está seguro de eliminar este equipo?')) {
+      this.service.eliminar(id).subscribe(() => {
+        alert('Equipo eliminado correctamente.');
+        this.cargar();
+      });
+    }
   }
 }

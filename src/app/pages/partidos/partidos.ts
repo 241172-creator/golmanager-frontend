@@ -32,15 +32,31 @@ export class Partidos implements OnInit {
   }
 
   registrar() {
-    this.service.guardar(this.nuevo).subscribe(() => {
-      this.cargar();
-      this.nuevo = {
-        equipoLocalId: 1,
-        equipoVisitanteId: 2,
-        fecha: '',
-        golesLocal: 0,
-        golesVisitante: 0
-      };
-    });
+    if (!this.nuevo.fecha) {
+      alert('Por favor, seleccione la fecha del partido.');
+      return;
+    }
+    if (confirm('¿Desea guardar este partido?')) {
+      this.service.guardar(this.nuevo).subscribe(() => {
+        alert('Partido guardado correctamente.');
+        this.cargar();
+        this.nuevo = {
+          equipoLocalId: 1,
+          equipoVisitanteId: 2,
+          fecha: '',
+          golesLocal: 0,
+          golesVisitante: 0
+        };
+      });
+    }
+  }
+
+  borrar(id?: number) {
+    if (id && confirm('¿Está seguro de eliminar este partido?')) {
+      this.service.eliminar(id).subscribe(() => {
+        alert('Partido eliminado correctamente.');
+        this.cargar();
+      });
+    }
   }
 }

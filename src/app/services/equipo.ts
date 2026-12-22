@@ -16,4 +16,7 @@ export class EquipoService {
   guardar(equipo: Equipo): Observable<ApiResponse<Equipo>> {
     return this.http.post<ApiResponse<Equipo>>(this.apiUrl, equipo);
   }
+  eliminar(id: number): Observable<any> {
+  return this.http.delete(`${this.apiUrl}/${id}`);
+}
 }
